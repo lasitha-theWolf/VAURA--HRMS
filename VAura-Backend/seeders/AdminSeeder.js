@@ -14,14 +14,17 @@ const seedSystemAdmins = async () => {
     console.log('🌱 Starting System Admin seeding...');
 
     // Check if super system admin already exists
-    const existingSuperSystemAdmin = await SystemAdmin.findOne({ email: 'lasithaheenkenda23@gmail.com' });
+    const superAdminEmail = process.env.SUPER_ADMIN_EMAIL || 'superadmin@vaura.com';
+    const superAdminPassword = process.env.SUPER_ADMIN_PASSWORD || 'SuperAdmin123!';
+    
+    const existingSuperSystemAdmin = await SystemAdmin.findOne({ email: superAdminEmail });
     
     if (!existingSuperSystemAdmin) {
       const superSystemAdmin = new SystemAdmin({
-        firstName: 'Lasitha',
-        lastName: 'Heenkenda',
-        email: 'lasithaheenkenda23@gmail.com',
-        password: 'Wolfcode96189636*',
+        firstName: process.env.SUPER_ADMIN_FIRSTNAME || 'Super',
+        lastName: process.env.SUPER_ADMIN_LASTNAME || 'Admin',
+        email: superAdminEmail,
+        password: superAdminPassword,
         isActive: true,
         isRegistered: true,
         emailNotifications: true,
@@ -101,9 +104,9 @@ const seedSystemAdmins = async () => {
     
     console.log('\n🔐 Login Credentials:');
     console.log('====================');
-    console.log('1. Primary Admin:');
-    console.log('   Email: lasithaheenkenda23@gmail.com');
-    console.log('   Password: Wolfcode96189636*');
+    console.log('1. Super Admin:');
+    console.log('   Email:', process.env.SUPER_ADMIN_EMAIL || 'superadmin@vaura.com');
+    console.log('   Password: [Set via SUPER_ADMIN_PASSWORD env variable]');
     console.log('');
     console.log('2. Default Admin:');
     console.log('   Email: systemadmin@vaura.com');

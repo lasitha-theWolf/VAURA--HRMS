@@ -1,0 +1,140 @@
+# Environment Variables - NEVER COMMIT THESE!
+.env
+.env.local
+.env.development
+.env.development.local
+.env.test
+.env.test.local
+.env.production
+.env.production.local
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependency directories
+node_modules/
+**/node_modules/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+
+# Runtime data
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Coverage directory
+coverage/
+*.lcov
+.nyc_output
+
+# Build outputs
+dist/
+build/
+.next/
+.nuxt/
+out/
+
+# Cache directories
+.cache/
+.parcel-cache/
+.vuepress/dist/
+.temp/
+.rpt2_cache/
+.rts2_cache_cjs/
+.rts2_cache_es/
+.rts2_cache_umd/
+
+# IDE and Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# AWS and Cloud credentials
+.aws/
+aws-credentials.json
+aws-config.json
+*.pem
+*.key
+*.crt
+*.csr
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Upload directories (if storing locally)
+uploads/
+public/uploads/
+temp-uploads/
+
+# Test results
+test-results/
+playwright-report/
+.test-cache/
+
+# Backup files
+*.bak
+*.backup
+*.old
+*.orig
+
+# Package manager files
+package-lock.json.bak
+yarn.lock.bak
+pnpm-lock.yaml
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Documentation build outputs
+docs/_build/
+site/
+
+# Sensitive configuration files
+config/local.js
+config/local.json
+config/secrets.js
+secrets.json
+credentials.json
+
+# Certificate files
+certificates/
+ssl/
+
+# Mac files
+.AppleDouble
+.LSOverride
+
+# Windows files
+$RECYCLE.BIN/
+*.lnk
+
+# Linux files
+.fuse_hidden*
+.directory
+.Trash-*
+.nfs*
