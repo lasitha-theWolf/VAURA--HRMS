@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S3 Logo Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .logo-test {
+            margin: 20px 0;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+        .logo-test img {
+            max-width: 200px;
+            max-height: 200px;
+            border: 1px solid #ccc;
+            margin: 10px 0;
+        }
+        .success { background-color: #d4edda; border-color: #c3e6cb; }
+        .error { background-color: #f8d7da; border-color: #f5c6cb; }
+        .url {
+            font-family: monospace;
+            background-color: #f8f9fa;
+            padding: 5px;
+            border-radius: 4px;
+            word-break: break-all;
+        }
+    </style>
+</head>
+<body>
+    <h1>S3 Logo Accessibility Test</h1>
+    <p>This page tests if the uploaded logos are accessible from the browser.</p>
+
+    <div id="results"></div>
+
+    <script>
+        const logoUrls = [
+            'https://vaura-file-uploads.s3.eu-north-1.amazonaws.com/company-logos/1755065155983-azqmfrwkmc.png',
+            'https://vaura-file-uploads.s3.eu-north-1.amazonaws.com/company-logos/1755065155404-e04rl7adsme.jpg'
+        ];
+
+        const resultsDiv = document.getElementById('results');
+
+        async function testLogo(url) {
+            const testDiv = document.createElement('div');
+            testDiv.className = 'logo-test';
+            
+            const urlDiv = document.createElement('div');
+            urlDiv.className = 'url';
+            urlDiv.textContent = url;
+            testDiv.appendChild(urlDiv);
+
+            try {
+                // Test with fetch first
+                const response = await fetch(url, { method: 'HEAD' });
+                
+                if (response.ok) {
+                    testDiv.classList.add('success');
+                    testDiv.innerHTML += `<h3>✅ SUCCESS - HTTP ${response.status}</h3>`;
+                    testDiv.innerHTML += `<p>Content-Type: ${response.headers.get('content-type')}</p>`;
+                    testDiv.innerHTML += `<p>Content-Length: ${response.headers.get('content-length')} bytes</p>`;
+                    
+                    // Try to load the image
+                    const img = document.createElement('img');
+                    img.src = url;
+                    img.alt = 'Logo test';
+                    img.onload = () => {
+                        testDiv.innerHTML += '<p>✅ Image loaded successfully</p>';
+                    };
+                    img.onerror = () => {
+                        testDiv.innerHTML += '<p>❌ Image failed to load (CORS or other issue)</p>';
+                    };
+                    testDiv.appendChild(img);
+                } else {
+                    testDiv.classList.add('error');
+                    testDiv.innerHTML += `<h3>❌ HTTP ERROR - ${response.status}</h3>`;
+                    testDiv.innerHTML += `<p>Status: ${response.statusText}</p>`;
+                }
+            } catch (error) {
+                testDiv.classList.add('error');
+                testDiv.innerHTML += `<h3>❌ NETWORK ERROR</h3>`;
+                testDiv.innerHTML += `<p>Error: ${error.message}</p>`;
+            }
+
+            resultsDiv.appendChild(testDiv);
+        }
+
+        // Test all logos
+        logoUrls.forEach(testLogo);
+    </script>
+</body>
+</html> 
